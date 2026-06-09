@@ -1,0 +1,19 @@
+# Netlify config — sito statico HTML servito dalla root del repo
+# Nessun build step (no framework). Pubblica direttamente i file.
+
+[build]
+  publish = "."
+
+# Cache aggressivo per immagini (sono assets versionati)
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Headers di sicurezza basilari per tutto il sito
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

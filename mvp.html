@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#18637a" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <title>Pagina in creazione — Estate Partners · MVP by Team BD Media</title>
+  <meta name="robots" content="noindex,nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#18637a', dark: '#124e60', light: '#2a8299' },
+            accent: '#c9a24b',
+            ink: '#1a1f24',
+            muted: '#5b656e',
+          },
+          fontFamily: {
+            display: ['Anton', 'system-ui', 'sans-serif'],
+            sans: ['Satoshi', 'system-ui', 'sans-serif'],
+          },
+          maxWidth: { content: '1200px' },
+          borderRadius: { card: '12px', btn: '8px' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Satoshi', system-ui, sans-serif; color: #1a1f24; }
+    .font-display { letter-spacing: normal; line-height: 0.9; }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(24,99,122,0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24,99,122,0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hl { position: relative; display: inline-block; z-index: 0; }
+    .hl::before {
+      content: ''; position: absolute; z-index: -1;
+      left: -0.1em; right: -0.1em; top: 0.08em; bottom: 0.08em;
+      background: #c9a24b; transform: rotate(-2.5deg);
+    }
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+  </style>
+</head>
+
+<body class="bg-white min-h-screen flex flex-col">
+
+  <header class="h-20 border-b border-ink/10 bg-white">
+    <div class="max-w-content mx-auto h-full px-6 flex items-center justify-between">
+      <a href="index.html" class="flex items-center" aria-label="Estate Partners — torna alla home">
+        <img src="img/logo.png" alt="Estate Partners" class="h-11 sm:h-12 w-auto" />
+      </a>
+      <a href="index.html" class="text-sm font-medium text-ink/70 hover:text-primary transition-colors">← Torna alla home</a>
+    </div>
+  </header>
+
+  <main class="flex-1 grid-bg flex items-center justify-center px-6 py-20">
+    <div class="max-w-3xl w-full text-center">
+
+      <div class="inline-flex items-center gap-2 uppercase tracking-widest text-xs font-medium text-ink/70 border border-ink/10 bg-white rounded-full px-4 py-1.5 mb-8">
+        <span class="dot w-2 h-2 rounded-full bg-accent"></span>
+        Work in progress · Bozza MVP
+      </div>
+
+      <h1 class="font-display uppercase text-ink text-5xl sm:text-7xl lg:text-8xl mb-8">
+        Pagina <span class="hl">in creazione</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-ink/70 max-w-2xl mx-auto mb-4">
+        Sei su una <strong class="text-ink">bozza MVP</strong>. Questa sezione del sito è in fase di sviluppo e sarà attivata a breve.
+      </p>
+      <p class="text-base text-muted max-w-xl mx-auto mb-12">
+        Stiamo costruendo il prodotto finale per Estate Partners. Nel frattempo puoi tornare alla home o scoprire chi cura il progetto.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center mb-14">
+        <a href="index.html" class="font-display uppercase text-lg px-8 py-4 rounded-xl bg-ink text-white hover:bg-primary transition-colors">
+          Torna alla home
+        </a>
+        <a href="https://bdmedia.it/" target="_blank" rel="noopener" class="font-display uppercase text-lg px-8 py-4 rounded-xl bg-accent text-ink hover:brightness-105 transition">
+          Scopri BD Media →
+        </a>
+      </div>
+
+      <div class="border-t border-ink/10 pt-8">
+        <p class="uppercase tracking-widest text-xs text-primary mb-3">Team BD Media</p>
+        <p class="text-muted text-sm max-w-md mx-auto">
+          Sviluppo del sito Estate Partners curato da
+          <a href="https://bdmedia.it/" target="_blank" rel="noopener" class="text-primary font-medium underline underline-offset-2 hover:text-primary-dark">BD Media</a>.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-ink/10 bg-bg-alt">
+    <div class="max-w-content mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between gap-2 text-xs text-ink/50">
+      <span>© 2026 Estate Partners S.r.l. — Bozza MVP non pubblica</span>
+      <span>Realizzato da <a href="https://bdmedia.it/" target="_blank" rel="noopener" class="text-primary hover:text-primary-dark">Team BD Media</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

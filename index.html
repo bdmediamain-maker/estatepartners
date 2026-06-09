@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#18637a" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <title>Estate Partners — Agenzia immobiliare · Crema · Lodi · Milano</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Estate Partners S.r.l. — agenzia immobiliare a Crema e Lodi. Acquisizione, vendita, affitto e valutazione immobili tra Crema, Cremona, Lodi e Milano. Anche investimenti negli USA." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://www.estatepartners.it/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Estate Partners S.r.l." />
+  <meta property="og:title" content="Estate Partners — Agenzia immobiliare · Crema · Lodi · Milano" />
+  <meta property="og:description" content="Acquisizione, vendita, affitto e valutazione immobili tra Crema, Cremona, Lodi e Milano." />
+  <meta property="og:url" content="https://www.estatepartners.it/" />
+  <meta property="og:image" content="https://www.estatepartners.it/img/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "Estate Partners S.r.l.",
+    "image": "https://www.estatepartners.it/img/logo.png",
+    "url": "https://www.estatepartners.it/",
+    "telephone": "+3903731940600",
+    "email": "info@estatepartners.it",
+    "vatID": "00791200199",
+    "areaServed": ["Crema", "Cremona", "Lodi", "Milano"],
+    "address": [
+      { "@type": "PostalAddress", "streetAddress": "Via Alessandro Manzoni, 6", "addressLocality": "Crema", "postalCode": "26013", "addressRegion": "CR", "addressCountry": "IT" },
+      { "@type": "PostalAddress", "streetAddress": "Via San Giovanni Bosco, 2", "addressLocality": "Tavazzano con Villavesco", "addressRegion": "LO", "addressCountry": "IT" }
+    ]
+  }
+  </script>
+
+  <!-- Design language dal template: Anton (display) + Satoshi (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Colori dal BRIEF Estate Partners (§4)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#18637a', dark: '#124e60', light: '#2a8299', 50: '#eef6f8' },
+            accent: '#c9a24b',        // oro sobrio, segmento premium — con parsimonia
+            ink: '#1a1f24',
+            muted: '#5b656e',
+            line: '#e2e6e9',
+            'bg-alt': '#f6f8f9',
+          },
+          fontFamily: {
+            display: ['Anton', 'system-ui', 'sans-serif'],
+            sans: ['Satoshi', 'system-ui', 'sans-serif'],
+          },
+          maxWidth: { content: '1200px' },
+          borderRadius: { card: '12px', btn: '8px' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* anchor target offset so sections don't hide under the fixed 80px header */
+    html { scroll-padding-top: 6rem; }
+    body { font-family: 'Satoshi', system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #1a1f24; }
+    .font-display { letter-spacing: normal; line-height: 0.9; }
+
+    /* visible keyboard focus */
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid #18637a; outline-offset: 2px; border-radius: 4px;
+    }
+
+    /* scroll-reveal (progressive enhancement: only active once JS adds .reveal-on) */
+    .reveal-on .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .7s cubic-bezier(.4,0,.2,1); }
+    .reveal-on .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-on .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .animate-pulse { animation: none !important; }
+    }
+
+    /* Grid pattern 40px — tinta petrol */
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(24,99,122,0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24,99,122,0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .grid-bg-dark {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Highlight ruotato dietro le parole chiave — oro del brief, con parsimonia */
+    .hl { position: relative; display: inline-block; z-index: 0; }
+    .hl::before {
+      content: ''; position: absolute; z-index: -1;
+      left: -0.1em; right: -0.1em; top: 0.08em; bottom: 0.08em;
+      background: #c9a24b; transform: rotate(-2.5deg);
+    }
+
+    .card-anim { transition: transform 300ms cubic-bezier(0.4,0,0.2,1), box-shadow 300ms cubic-bezier(0.4,0,0.2,1); }
+    .step:hover .step-num { opacity: 1; }
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    ::selection { background: #18637a; color: #fff; }
+
+    /* ============ FlowingMenu (categorie) — marquee + directional hover ============ */
+    .flowing-menu { background: #fff; }
+    .fm-row {
+      position: relative;
+      overflow: hidden;
+      height: clamp(72px, 11vh, 132px);
+      border-top: 1px solid rgba(26, 31, 36, 0.08);
+    }
+    .fm-row:first-child { border-top: none; }
+    .fm-link {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+      font-family: 'Anton', system-ui, sans-serif;
+      text-transform: uppercase;
+      font-size: clamp(2rem, 5.5vw, 4.5rem);
+      line-height: 1;
+      color: #1a1f24;
+      text-decoration: none;
+      transition: opacity .4s ease;
+    }
+    .fm-row:hover .fm-link,
+    .fm-row.fm-active .fm-link { opacity: 0; }
+    .fm-marquee {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #18637a;
+      pointer-events: none;
+      transform: translateY(101%);
+      transition: transform .6s cubic-bezier(.19,1,.22,1);
+    }
+    .fm-marquee-inner {
+      height: 100%;
+      transform: translateY(-101%);
+      transition: transform .6s cubic-bezier(.19,1,.22,1);
+    }
+    .fm-marquee-track {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      width: max-content;
+      animation: fm-scroll 22s linear infinite;
+      will-change: transform;
+    }
+    .fm-row.fm-dir-top .fm-marquee { transform: translateY(-101%); }
+    .fm-row.fm-dir-top .fm-marquee-inner { transform: translateY(101%); }
+    .fm-row.fm-active .fm-marquee,
+    .fm-row.fm-active .fm-marquee-inner { transform: translateY(0); }
+    .fm-row.fm-no-transition .fm-marquee,
+    .fm-row.fm-no-transition .fm-marquee-inner { transition: none !important; }
+    .fm-part { display: flex; align-items: center; flex-shrink: 0; }
+    .fm-part span {
+      font-family: 'Anton', system-ui, sans-serif;
+      text-transform: uppercase;
+      color: #fff;
+      font-size: clamp(2rem, 5.5vw, 4.5rem);
+      white-space: nowrap;
+      padding: 0 2.2vw;
+      line-height: 1;
+    }
+    .fm-part .fm-img {
+      width: clamp(120px, 16vw, 220px);
+      height: clamp(48px, 7vh, 84px);
+      border-radius: 999px;
+      background-size: cover;
+      background-position: center;
+      margin: 0 1.5vw;
+      flex-shrink: 0;
+    }
+    @keyframes fm-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fm-marquee-track { animation: none !important; }
+      .fm-marquee, .fm-marquee-inner { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-white antialiased pb-16 lg:pb-0">
+
+  <!-- ============ HEADER ============ -->
+  <header class="fixed top-0 inset-x-0 z-50 h-20 bg-white/90 nav-blur border-b border-ink/10">
+    <div class="max-w-content mx-auto h-full px-6 flex items-center justify-between">
+      <a href="#top" class="flex items-center" aria-label="Estate Partners — home">
+        <img src="img/logo.png" alt="Estate Partners" class="h-11 sm:h-12 w-auto" />
+      </a>
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-ink/80">
+        <a href="#categorie" class="hover:text-primary transition-colors">Immobili</a>
+        <a href="#servizi" class="hover:text-primary transition-colors">Servizi</a>
+        <a href="#come-lavoriamo" class="hover:text-primary transition-colors">Come lavoriamo</a>
+        <a href="#investimenti" class="hover:text-primary transition-colors">Investimenti estero</a>
+        <a href="#contatti" class="hover:text-primary transition-colors">Contatti</a>
+      </nav>
+      <div class="flex items-center gap-4">
+        <a href="mvp.html" class="hidden sm:block text-sm font-medium text-ink/80 hover:text-primary transition-colors">0373 19.40.600</a>
+        <a href="mvp.html" class="hidden sm:inline-block bg-primary text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-primary-dark transition-colors whitespace-nowrap">Valuta immobile</a>
+        <button id="navToggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu"
+                class="lg:hidden inline-flex items-center justify-center w-10 h-10 -mr-2 text-ink">
+          <svg aria-hidden="true" id="navIconOpen" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg aria-hidden="true" id="navIconClose" class="w-7 h-7 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div id="mobileMenu" class="lg:hidden fixed inset-0 z-40 hidden">
+    <div id="menuBackdrop" class="absolute inset-0 bg-ink/40"></div>
+    <nav class="absolute top-20 inset-x-0 bg-white border-b border-ink/10 shadow-xl px-6 py-6 flex flex-col gap-1 text-lg font-medium">
+      <a href="#categorie" class="py-3 border-b border-line hover:text-primary transition-colors">Immobili</a>
+      <a href="#servizi" class="py-3 border-b border-line hover:text-primary transition-colors">Servizi</a>
+      <a href="#come-lavoriamo" class="py-3 border-b border-line hover:text-primary transition-colors">Come lavoriamo</a>
+      <a href="#investimenti" class="py-3 border-b border-line hover:text-primary transition-colors">Investimenti estero</a>
+      <a href="#contatti" class="py-3 border-b border-line hover:text-primary transition-colors">Contatti</a>
+      <a href="mvp.html" class="mt-4 text-center bg-primary text-white px-5 py-3.5 rounded-full hover:bg-primary-dark transition-colors">Valuta immobile</a>
+    </nav>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" class="relative pt-36 pb-24 overflow-hidden bg-cover bg-center bg-no-repeat"
+           style="background-image: linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.94)), url('img/cat-ville.jpg');">
+    <div class="max-w-content mx-auto px-6 flex flex-col items-center text-center">
+      <div class="inline-flex items-center gap-2 uppercase tracking-widest text-xs font-medium text-ink/70 border border-ink/10 bg-white rounded-full px-4 py-1.5 mb-8 whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        Agenzia immobiliare<span class="hidden sm:inline"> · Crema · Cremona · Lodi · Milano</span>
+      </div>
+
+      <h1 class="font-display uppercase text-ink text-5xl sm:text-7xl lg:text-8xl max-w-4xl">
+        Benvenuto in Estate <span class="hl">Partners</span>
+      </h1>
+
+      <p class="mt-7 text-lg text-ink/70 max-w-xl">
+        Fatti accompagnare da noi per qualsiasi esigenza immobiliare!
+      </p>
+
+      <!-- SearchByCode -->
+      <div class="mt-10 w-full max-w-2xl">
+        <p class="font-display uppercase text-primary text-lg mb-3">Trova con noi l'immobile giusto!</p>
+        <form class="flex flex-col sm:flex-row gap-3 bg-white p-2 rounded-xl border border-ink/10 shadow-sm" onsubmit="return false">
+          <input type="text" placeholder="Località, tipologia o codice immobile"
+                 class="flex-1 px-5 py-3.5 rounded-lg text-base outline-none focus:ring-2 focus:ring-primary/20 transition" />
+          <button class="font-display uppercase text-lg px-8 py-3.5 rounded-lg bg-primary text-white hover:bg-primary-dark transition-colors whitespace-nowrap">
+            Cerca immobili
+          </button>
+        </form>
+        <p class="mt-3 text-xs text-ink/50">Se non è sul nostro sito non è detto che non sia disponibile — <a href="mvp.html" class="text-primary underline underline-offset-2">dicci cosa cerchi</a>.</p>
+      </div>
+
+      <!-- Mockup astratto: scheda immobile (no foto reali — dati in Gestim) -->
+      <div class="mt-16 w-full max-w-3xl rounded-card border border-ink/10 shadow-2xl bg-white overflow-hidden card-anim hover:-translate-y-1 text-left">
+        <div class="flex items-center px-4 h-11 border-b border-ink/10 bg-bg-alt">
+          <div class="flex gap-2">
+            <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span>
+            <span class="w-3 h-3 rounded-full bg-[#febc2e]"></span>
+            <span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
+          </div>
+          <div class="flex-1 text-center text-xs font-medium text-ink/50">estatepartners.it — scheda immobile</div>
+        </div>
+        <div class="grid sm:grid-cols-2">
+          <div class="relative min-h-[200px] bg-bg-alt">
+            <span class="absolute top-3 left-3 z-10 text-[11px] font-medium uppercase tracking-wide bg-primary text-white px-2.5 py-1 rounded">In vendita</span>
+            <img src="img/vet-offanengo-app.jpg" alt="Appartamento piano terra con giardino a Offanengo" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <div class="text-xs uppercase tracking-widest text-accent mb-2">Offanengo</div>
+            <h3 class="font-display uppercase text-2xl text-ink leading-tight">Appartamento con giardino</h3>
+            <div class="font-display text-3xl text-primary mt-2">€ 180.000</div>
+            <div class="flex gap-4 mt-4 text-sm text-muted">
+              <span>Cod. 32841001-0380</span>
+            </div>
+            <a href="mvp.html" target="_blank" rel="noopener" class="block text-center mt-5 w-full font-display uppercase text-base py-3 rounded-lg bg-ink text-white hover:bg-primary transition-colors">Richiedi info</a>
+            <p class="mt-3 text-[11px] text-ink/40">Anteprima da Gestim — immobile reale a Offanengo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST STRIP (portali) ============ -->
+  <section class="border-y border-ink/10 bg-bg-alt py-9">
+    <div class="max-w-content mx-auto px-6">
+      <p class="text-center text-xs uppercase tracking-widest text-ink/50 mb-6">I nostri immobili anche sui principali portali</p>
+      <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 font-display uppercase text-xl text-ink/30">
+        <span>Immobiliare.it</span><span>Idealista</span><span>Casa.it</span><span>Wikicasa</span><span>Subito.it</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORIE (bento) ============ -->
+  <section id="categorie" class="py-24 bg-white">
+    <div class="max-w-content mx-auto px-6">
+      <div class="max-w-2xl mb-12">
+        <p class="uppercase tracking-widest text-xs text-primary mb-4">Cerca per categoria</p>
+        <h2 class="font-display uppercase text-5xl lg:text-6xl text-ink">Cosa stai cercando?</h2>
+      </div>
+
+      <div class="flowing-menu rounded-card border border-ink/10 overflow-hidden shadow-sm">
+        <div class="fm-row" data-text="Appartamenti" data-image="img/cat-appartamenti.jpg">
+          <a class="fm-link" href="#immobili">Appartamenti</a>
+          <div class="fm-marquee"><div class="fm-marquee-inner"><div class="fm-marquee-track"></div></div></div>
+        </div>
+        <div class="fm-row" data-text="Ville e villette" data-image="img/cat-ville.jpg">
+          <a class="fm-link" href="#immobili">Ville e villette</a>
+          <div class="fm-marquee"><div class="fm-marquee-inner"><div class="fm-marquee-track"></div></div></div>
+        </div>
+        <div class="fm-row" data-text="Box e pertinenze" data-image="img/cat-box.png">
+          <a class="fm-link" href="#immobili">Box e pertinenze</a>
+          <div class="fm-marquee"><div class="fm-marquee-inner"><div class="fm-marquee-track"></div></div></div>
+        </div>
+        <div class="fm-row" data-text="Terreni agricoli" data-image="img/cat-terreni.jpg">
+          <a class="fm-link" href="#immobili">Terreni agricoli</a>
+          <div class="fm-marquee"><div class="fm-marquee-inner"><div class="fm-marquee-track"></div></div></div>
+        </div>
+        <div class="fm-row" data-text="Attività" data-image="img/cat-attivita.jpg">
+          <a class="fm-link" href="#immobili">Attività</a>
+          <div class="fm-marquee"><div class="fm-marquee-inner"><div class="fm-marquee-track"></div></div></div>
+        </div>
+        <div class="fm-row" data-text="Investimenti all'estero" data-image="img/cat-estero.jpg">
+          <a class="fm-link" href="#investimenti">Investimenti all'estero</a>
+          <div class="fm-marquee"><div class="fm-marquee-inner"><div class="fm-marquee-track"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVIZI ============ -->
+  <section id="servizi" class="py-24 bg-bg-alt border-y border-ink/10">
+    <div class="max-w-content mx-auto px-6">
+      <div class="max-w-3xl mb-12">
+        <p class="uppercase tracking-widest text-xs text-primary mb-4">I nostri servizi</p>
+        <h2 class="font-display uppercase text-4xl lg:text-5xl text-ink mb-5">Creare valore è il nostro obiettivo</h2>
+        <p class="text-lg text-muted">Curiamo gli immobili dall'acquisizione alla promozione, dalle visite alla vendita, senza trascurare mutuo e pratiche immobiliari.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <a href="mvp.html" class="group rounded-card bg-white border border-ink/10 p-8 card-anim hover:-translate-y-1 hover:shadow-xl">
+          <div class="w-12 h-12 rounded-lg bg-primary/10 grid place-items-center mb-6">
+            <svg aria-hidden="true" class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <h3 class="font-display uppercase text-2xl text-ink mb-2">Proponi immobile</h3>
+          <p class="text-muted">Vuoi vendere un immobile? Richiedi una valutazione gratuita e l'inserimento nel nostro database. Compila il form con i dati del tuo immobile e pubblicizzalo anche sul nostro sito.</p>
+          <span class="inline-flex items-center gap-1 mt-5 text-sm font-medium text-primary group-hover:gap-2 transition-all">Inizia →</span>
+        </a>
+        <a href="mvp.html" class="group rounded-card bg-white border border-ink/10 p-8 card-anim hover:-translate-y-1 hover:shadow-xl">
+          <div class="w-12 h-12 rounded-lg bg-primary/10 grid place-items-center mb-6">
+            <svg aria-hidden="true" class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3 class="font-display uppercase text-2xl text-ink mb-2">Richiedi immobile</h3>
+          <p class="text-muted">Non hai trovato quello che cerchi? Compila il form indicandoci le caratteristiche che desideri e verrai ricontattato da un Property Finder professionista.</p>
+          <span class="inline-flex items-center gap-1 mt-5 text-sm font-medium text-primary group-hover:gap-2 transition-all">Cerca con noi →</span>
+        </a>
+        <a href="mvp.html" class="group rounded-card bg-ink text-white p-8 card-anim hover:-translate-y-1 hover:shadow-xl">
+          <div class="w-12 h-12 rounded-lg bg-accent/20 grid place-items-center mb-6">
+            <svg aria-hidden="true" class="w-6 h-6 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg>
+          </div>
+          <h3 class="font-display uppercase text-2xl mb-2">Valuta immobile</h3>
+          <p class="text-white/70">La valutazione è una fase decisiva nella vendita di un immobile, determinata da vari fattori. Inserisci i dati e ricevi una valutazione professionale gratuita.</p>
+          <span class="inline-flex items-center gap-1 mt-5 text-sm font-medium text-accent group-hover:gap-2 transition-all">Valuta ora →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VENDI / COMPRA (split alto contrasto) ============ -->
+  <section class="flex flex-col lg:flex-row">
+    <!-- Vendi -->
+    <div id="valuta" class="lg:w-1/2 text-white px-6 py-20 lg:px-16 flex bg-cover bg-center bg-no-repeat"
+         style="background-image: linear-gradient(rgba(26,31,36,0.84), rgba(26,31,36,0.92)), url('img/ser-valuta.jpg');">
+      <div class="max-w-md mx-auto lg:ml-auto lg:mr-12 w-full">
+        <p class="uppercase tracking-widest text-xs text-accent mb-4">Vuoi vendere</p>
+        <h2 class="font-display uppercase text-4xl lg:text-5xl mb-6">Valuta il tuo immobile</h2>
+        <p class="text-white/70 mb-8">Acquisizione, promozione, visite e vendita: ti seguiamo in ogni fase, mutuo e pratiche incluse. Parti da una valutazione gratuita.</p>
+        <a href="mvp.html" class="inline-block font-display uppercase text-lg px-8 py-4 rounded-lg bg-accent text-ink hover:brightness-105 transition">Richiedi la valutazione</a>
+      </div>
+    </div>
+    <!-- Compra -->
+    <div id="richiedi" class="lg:w-1/2 bg-primary-dark text-white border-t-4 lg:border-t-0 lg:border-l-4 border-accent px-6 py-20 lg:px-16 flex">
+      <div class="max-w-md mx-auto lg:mr-auto lg:ml-12 w-full">
+        <p class="uppercase tracking-widest text-xs text-white/60 mb-4">Vuoi comprare</p>
+        <h2 class="font-display uppercase text-4xl lg:text-5xl mb-6">Troviamo la casa giusta</h2>
+        <p class="text-white/80 mb-8">Contattaci subito indicando cosa cerchi e troveremo l'immobile per te — anche fuori vetrina, nel nostro portafoglio riservato.</p>
+        <a href="mvp.html" class="inline-block font-display uppercase text-lg px-8 py-4 rounded-lg bg-white text-primary-dark hover:bg-bg-alt transition">Dicci cosa cerchi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IMMOBILI IN EVIDENZA ============ -->
+  <section id="immobili" class="py-24 bg-white">
+    <div class="max-w-content mx-auto px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div class="max-w-2xl">
+          <p class="uppercase tracking-widest text-xs text-primary mb-4">Vetrina</p>
+          <h2 class="font-display uppercase text-5xl lg:text-6xl text-ink">La nostra vetrina</h2>
+        </div>
+        <a href="mvp.html" class="text-sm font-medium text-primary hover:text-primary-dark">Visualizza tutti gli immobili →</a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Locale commerciale Spino d'Adda -->
+        <a href="mvp.html" target="_blank" rel="noopener" class="group rounded-card border border-ink/10 overflow-hidden card-anim hover:-translate-y-1 hover:shadow-xl block">
+          <div class="relative h-44 bg-bg-alt overflow-hidden">
+            <span class="absolute top-3 left-3 z-10 text-[11px] font-medium uppercase tracking-wide bg-[#d14b3a] text-white px-2.5 py-1 rounded">Affitto</span>
+            <img src="img/vet-spino-locale.jpg" alt="Locale commerciale a Spino d'Adda" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          </div>
+          <div class="p-5">
+            <div class="text-xs uppercase tracking-widest text-accent mb-1">Spino d'Adda</div>
+            <h3 class="font-display uppercase text-xl text-ink leading-tight">Locale commerciale</h3>
+            <div class="font-display text-2xl text-primary mt-1">€ 6.700</div>
+            <div class="mt-3 text-xs text-muted">Cod. 32841001-0306</div>
+          </div>
+        </a>
+        <!-- Appartamento in villa Mulazzano -->
+        <a href="mvp.html" target="_blank" rel="noopener" class="group rounded-card border border-ink/10 overflow-hidden card-anim hover:-translate-y-1 hover:shadow-xl block">
+          <div class="relative h-44 bg-bg-alt overflow-hidden">
+            <span class="absolute top-3 left-3 z-10 text-[11px] font-medium uppercase tracking-wide bg-accent text-ink px-2.5 py-1 rounded">Novità</span>
+            <img src="img/vet-mulazzano-villa.jpg" alt="Appartamento in villa a Mulazzano" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          </div>
+          <div class="p-5">
+            <div class="text-xs uppercase tracking-widest text-accent mb-1">Mulazzano, Quartiano</div>
+            <h3 class="font-display uppercase text-xl text-ink leading-tight">Appartamento in villa</h3>
+            <div class="font-display text-2xl text-primary mt-1">€ 138.000</div>
+            <div class="mt-3 text-xs text-muted">Cod. 32851003-117</div>
+          </div>
+        </a>
+        <!-- Appartamento con giardino Offanengo -->
+        <a href="mvp.html" target="_blank" rel="noopener" class="group rounded-card border border-ink/10 overflow-hidden card-anim hover:-translate-y-1 hover:shadow-xl block">
+          <div class="relative h-44 bg-bg-alt overflow-hidden">
+            <span class="absolute top-3 left-3 z-10 text-[11px] font-medium uppercase tracking-wide bg-primary text-white px-2.5 py-1 rounded">Vendita</span>
+            <img src="img/vet-offanengo-app.jpg" alt="Appartamento piano terra con giardino a Offanengo" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          </div>
+          <div class="p-5">
+            <div class="text-xs uppercase tracking-widest text-accent mb-1">Offanengo</div>
+            <h3 class="font-display uppercase text-xl text-ink leading-tight">Appartamento con giardino</h3>
+            <div class="font-display text-2xl text-primary mt-1">€ 180.000</div>
+            <div class="mt-3 text-xs text-muted">Cod. 32841001-0380</div>
+          </div>
+        </a>
+        <!-- Box Nova Milanese -->
+        <a href="mvp.html" target="_blank" rel="noopener" class="group rounded-card border border-ink/10 overflow-hidden card-anim hover:-translate-y-1 hover:shadow-xl block">
+          <div class="relative h-44 bg-bg-alt overflow-hidden">
+            <span class="absolute top-3 left-3 z-10 text-[11px] font-medium uppercase tracking-wide bg-[#d14b3a] text-white px-2.5 py-1 rounded">Affitto</span>
+            <img src="img/vet-nova-box.jpg" alt="Box o garage a Nova Milanese" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          </div>
+          <div class="p-5">
+            <div class="text-xs uppercase tracking-widest text-accent mb-1">Nova Milanese</div>
+            <h3 class="font-display uppercase text-xl text-ink leading-tight">Box o garage</h3>
+            <div class="font-display text-2xl text-primary mt-1">€ 90<span class="text-base text-muted">/mese</span></div>
+            <div class="mt-3 text-xs text-muted">Cod. 32841001-0074</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COME LAVORIAMO ============ -->
+  <section id="come-lavoriamo" class="py-24 bg-bg-alt border-y border-ink/10">
+    <div class="max-w-content mx-auto px-6 grid lg:grid-cols-5 gap-12">
+      <div class="lg:col-span-2">
+        <div class="lg:sticky lg:top-28">
+          <p class="uppercase tracking-widest text-xs text-primary mb-4">Come lavoriamo</p>
+          <h2 class="font-display uppercase text-4xl sm:text-5xl lg:text-6xl text-ink leading-[0.95] break-words hyphens-none">Dall'acquisizione alla vendita</h2>
+        </div>
+      </div>
+      <div class="lg:col-span-3 space-y-12">
+        <div class="step flex gap-6 items-start group">
+          <span class="step-num font-display text-7xl sm:text-8xl text-accent/20 group-hover:text-accent transition-colors duration-300 leading-none">01</span>
+          <div class="pt-2">
+            <h3 class="font-display uppercase text-3xl text-ink mb-2">Acquisizione & valutazione</h3>
+            <p class="text-muted max-w-md">Analizziamo l'immobile e il mercato locale per definire il giusto prezzo e la strategia di vendita.</p>
+          </div>
+        </div>
+        <div class="step flex gap-6 items-start group">
+          <span class="step-num font-display text-7xl sm:text-8xl text-accent/20 group-hover:text-accent transition-colors duration-300 leading-none">02</span>
+          <div class="pt-2">
+            <h3 class="font-display uppercase text-3xl text-ink mb-2">Promozione & visite</h3>
+            <p class="text-muted max-w-md">Servizi fotografici, annunci sui portali e visite gestite con cura per raggiungere gli acquirenti giusti.</p>
+          </div>
+        </div>
+        <div class="step flex gap-6 items-start group">
+          <span class="step-num font-display text-7xl sm:text-8xl text-accent/20 group-hover:text-accent transition-colors duration-300 leading-none">03</span>
+          <div class="pt-2">
+            <h3 class="font-display uppercase text-3xl text-ink mb-2">Vendita, mutuo & pratiche</h3>
+            <p class="text-muted max-w-md">Ti seguiamo fino al rogito, occupandoci di mutuo e pratiche immobiliari senza pensieri.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INVESTIMENTI ESTERO ============ -->
+  <section id="investimenti" class="relative bg-primary text-white overflow-hidden py-24">
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+         style="background-image: linear-gradient(rgba(24,99,122,0.82), rgba(18,78,96,0.92)), url('img/cat-estero.jpg');"></div>
+    <div class="relative max-w-content mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="uppercase tracking-widest text-xs text-accent mb-4">Linea investitori</p>
+        <h2 class="font-display uppercase text-5xl lg:text-6xl mb-6">Investimenti all'estero — USA & Florida</h2>
+        <p class="text-white/80 text-lg max-w-xl mb-8">Una linea dedicata a chi vuole diversificare il proprio capitale nel mercato immobiliare statunitense. Selezioniamo progetti residenziali a Miami e in Florida e seguiamo l'investitore italiano in ogni fase, dalla due diligence al rogito.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="mvp.html" target="_blank" rel="noopener" class="font-display uppercase text-lg px-8 py-4 rounded-lg bg-accent text-ink hover:brightness-105 transition">Scopri i progetti USA</a>
+          <a href="mvp.html" target="_blank" rel="noopener" class="font-display uppercase text-lg px-8 py-4 rounded-lg border border-white/30 hover:bg-white/10 transition">Progetti in Florida</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="rounded-card bg-white/10 border border-white/15 p-6">
+          <div class="font-display text-4xl text-accent">USA</div>
+          <p class="text-sm text-white/70 mt-2">Mercato dinamico, rendite interessanti.</p>
+        </div>
+        <div class="rounded-card bg-white/10 border border-white/15 p-6">
+          <div class="font-display text-4xl text-accent">FL</div>
+          <p class="text-sm text-white/70 mt-2">Progetti residenziali in Florida.</p>
+        </div>
+        <div class="rounded-card bg-white/10 border border-white/15 p-6">
+          <div class="font-display text-4xl text-white">B2B</div>
+          <p class="text-sm text-white/70 mt-2">Affiancamento dedicato agli investitori.</p>
+        </div>
+        <div class="rounded-card bg-white/10 border border-white/15 p-6">
+          <div class="font-display text-4xl text-white">€</div>
+          <p class="text-sm text-white/70 mt-2">Diversificazione del capitale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEDI / CONTATTI ============ -->
+  <section id="contatti" class="py-24 bg-white">
+    <div class="max-w-content mx-auto px-6">
+      <div class="max-w-2xl mb-12">
+        <p class="uppercase tracking-widest text-xs text-primary mb-4">Dove trovarci</p>
+        <h2 class="font-display uppercase text-5xl lg:text-6xl text-ink">Le nostre sedi</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Crema -->
+        <div class="rounded-card border border-ink/10 p-8 card-anim hover:shadow-xl">
+          <h3 class="font-display uppercase text-2xl text-ink mb-4">Sede di Crema</h3>
+          <ul class="space-y-2 text-muted">
+            <li>Via Alessandro Manzoni, 6 — 26013 Crema (CR)</li>
+            <li>Tel. <a href="mvp.html" class="text-primary">0373 19.40.600</a> · <a href="mvp.html" class="text-primary">0373 50.09.61</a></li>
+            <li><a href="mvp.html" class="text-primary">info@estatepartners.it</a></li>
+          </ul>
+        </div>
+        <!-- Lodi -->
+        <div class="rounded-card border border-ink/10 p-8 card-anim hover:shadow-xl">
+          <h3 class="font-display uppercase text-2xl text-ink mb-4">Sede di Lodi</h3>
+          <ul class="space-y-2 text-muted">
+            <li>Via San Giovanni Bosco, 2 — Tavazzano con Villavesco (LO)</li>
+            <li>Tel. <a href="mvp.html" class="text-primary">0373 19.40.602</a></li>
+            <li>WhatsApp <a href="mvp.html" class="text-primary">+39 320 241 6227</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINALE ============ -->
+  <section class="relative bg-accent overflow-hidden py-24">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <span class="font-display uppercase text-ink/10 text-[20vw] leading-[0.9] whitespace-nowrap">ESTATE PARTNERS</span>
+    </div>
+    <div class="relative max-w-content mx-auto px-6 flex flex-col items-center text-center">
+      <h2 class="font-display uppercase text-ink text-5xl sm:text-6xl lg:text-7xl leading-[0.9] max-w-3xl">Parliamo del tuo immobile</h2>
+      <p class="mt-5 text-xl text-ink/70 max-w-2xl">Che tu voglia vendere, comprare o investire — siamo al tuo fianco in ogni passo.</p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-3">
+        <a href="mvp.html" class="font-display uppercase text-lg px-8 py-4 rounded-xl bg-ink text-white hover:scale-105 transition-transform">Chiama ora</a>
+        <a href="mvp.html" class="font-display uppercase text-lg px-8 py-4 rounded-xl bg-white text-ink border border-ink/10 hover:scale-105 transition-transform">Scrivici su WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-ink text-white">
+    <div class="max-w-content mx-auto px-6 py-16 grid gap-10 md:grid-cols-4">
+      <div class="md:col-span-1">
+        <a href="#top" class="inline-block" aria-label="Estate Partners — home">
+          <img src="img/logo_footer.png" alt="Estate Partners" class="h-14 w-auto brightness-0 invert" />
+        </a>
+        <p class="mt-4 text-sm text-white/60 max-w-xs">Estate Partners S.r.l. — Agenzia immobiliare a Crema e Lodi. Operatività Crema · Cremona · Lodi · Milano.</p>
+        <p class="mt-3 text-xs text-white/40">P.IVA 00791200199</p>
+      </div>
+      <div>
+        <div class="text-xs uppercase tracking-widest text-white/50 mb-4">Immobili</div>
+        <ul class="space-y-2 text-sm text-white/80">
+          <li><a href="#categorie" class="hover:text-accent">Appartamenti</a></li>
+          <li><a href="#categorie" class="hover:text-accent">Ville e villette</a></li>
+          <li><a href="#categorie" class="hover:text-accent">Attività</a></li>
+          <li><a href="#investimenti" class="hover:text-accent">Investimenti estero</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-xs uppercase tracking-widest text-white/50 mb-4">Servizi</div>
+        <ul class="space-y-2 text-sm text-white/80">
+          <li><a href="mvp.html" class="hover:text-accent">Proponi immobile</a></li>
+          <li><a href="mvp.html" class="hover:text-accent">Richiedi immobile</a></li>
+          <li><a href="mvp.html" class="hover:text-accent">Valuta immobile</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-xs uppercase tracking-widest text-white/50 mb-4">Contatti</div>
+        <ul class="space-y-2 text-sm text-white/80">
+          <li><a href="mvp.html" class="hover:text-accent">0373 19.40.600</a></li>
+          <li><a href="mvp.html" class="hover:text-accent">info@estatepartners.it</a></li>
+          <li class="flex gap-3 pt-1">
+            <a href="mvp.html" class="hover:text-accent">Facebook</a>
+            <a href="mvp.html" class="hover:text-accent">Instagram</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="max-w-content mx-auto px-6 py-6 text-xs text-white/50 flex flex-col sm:flex-row justify-between gap-2">
+        <span>© 2026 Estate Partners S.r.l. — Tutti i diritti riservati.</span>
+        <a href="mvp.html" class="hover:text-accent">Privacy &amp; Cookie</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ MOBILE ACTION BAR ============ -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-50 grid grid-cols-2 border-t border-ink/10 bg-white">
+    <a href="mvp.html" class="flex items-center justify-center gap-2 py-3.5 font-display uppercase text-base text-white bg-primary">
+      <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Chiama
+    </a>
+    <a href="mvp.html" class="flex items-center justify-center gap-2 py-3.5 font-display uppercase text-base text-white bg-[#25D366]">
+      <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.1.2-.3.2-.6.1-1.5-.8-2.5-1.4-3.5-3.1-.3-.5.3-.4.7-1.4.1-.2 0-.3 0-.5s-.6-1.5-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-1 1.6-.9 2.6.3 1.3 1 2.4 1.2 2.6.2.2 2.3 3.6 5.6 4.9 2.1.8 2.9.9 3.9.7.6-.1 1.7-.7 2-1.4.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+
+  <script>
+  (function () {
+    var d = document, root = d.documentElement;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Mobile menu
+    var toggle = d.getElementById('navToggle'),
+        menu = d.getElementById('mobileMenu'),
+        iOpen = d.getElementById('navIconOpen'),
+        iClose = d.getElementById('navIconClose'),
+        backdrop = d.getElementById('menuBackdrop');
+    function setMenu(open) {
+      if (!menu) return;
+      menu.classList.toggle('hidden', !open);
+      iOpen.classList.toggle('hidden', open);
+      iClose.classList.toggle('hidden', !open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+      d.body.style.overflow = open ? 'hidden' : '';
+    }
+    if (toggle) {
+      toggle.addEventListener('click', function () { setMenu(menu.classList.contains('hidden')); });
+      if (backdrop) backdrop.addEventListener('click', function () { setMenu(false); });
+      menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+      d.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    }
+
+    // Header shadow on scroll
+    var header = d.querySelector('header');
+    function onScroll() { if (header) header.classList.toggle('shadow-md', window.scrollY > 8); }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Hero search -> MVP placeholder (bozza non funzionante)
+    var sForm = d.querySelector('#top form');
+    if (sForm) {
+      sForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.location.href = 'mvp.html';
+      });
+    }
+
+    // FlowingMenu — populate marquee tracks + directional hover
+    (function initFlowingMenu() {
+      var rows = d.querySelectorAll('.fm-row');
+      if (!rows.length) return;
+      rows.forEach(function (row) {
+        var track = row.querySelector('.fm-marquee-track');
+        if (!track) return;
+        var text = row.getAttribute('data-text') || '';
+        var image = row.getAttribute('data-image') || '';
+        var part =
+          '<div class="fm-part">' +
+            '<span>' + text + '</span>' +
+            '<div class="fm-img" style="background-image:url(\'' + image + '\')"></div>' +
+          '</div>';
+        track.innerHTML = part.repeat(12);
+
+        function edgeFromEvent(e) {
+          var r = row.getBoundingClientRect();
+          var y = e.clientY - r.top;
+          return y < r.height / 2 ? 'top' : 'bottom';
+        }
+        row.addEventListener('mouseenter', function (e) {
+          var fromTop = edgeFromEvent(e) === 'top';
+          row.classList.add('fm-no-transition');
+          row.classList.toggle('fm-dir-top', fromTop);
+          void row.offsetWidth; // commit reflow with transitions off
+          row.classList.remove('fm-no-transition');
+          row.classList.add('fm-active');
+        });
+        row.addEventListener('mouseleave', function (e) {
+          var toTop = edgeFromEvent(e) === 'top';
+          row.classList.toggle('fm-dir-top', toTop);
+          row.classList.remove('fm-active');
+        });
+      });
+    })();
+
+    // Scroll reveal
+    if (!reduce && 'IntersectionObserver' in window) {
+      root.classList.add('reveal-on');
+      var targets = d.querySelectorAll('section:not(#top) > .max-w-content');
+      targets.forEach(function (t) { t.classList.add('reveal'); });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+      targets.forEach(function (t) { io.observe(t); });
+    }
+  })();
+  </script>
+
+</body>
+</html>
